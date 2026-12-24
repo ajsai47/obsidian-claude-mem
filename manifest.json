@@ -1,0 +1,10 @@
+{
+  "id": "claude-mem",
+  "name": "Claude-Mem",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Search, recall, and save persistent cross-session AI agent memory scoped to your Obsidian vault via the local Claude-Mem worker.",
+  "author": "ajsai47",
+  "authorUrl": "https://github.com/ajsai47",
+  "isDesktopOnly": true
+}

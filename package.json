@@ -1,0 +1,32 @@
+{
+  "name": "obsidian-claude-mem",
+  "version": "1.0.0",
+  "description": "Persistent cross-session AI agent memory scoped to your Obsidian vault via Claude-Mem",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc -noEmit -skipLibCheck",
+    "test": "bun test test/"
+  },
+  "keywords": [
+    "obsidian",
+    "claude-mem",
+    "memory",
+    "mcp",
+    "ai"
+  ],
+  "author": "ajsai47",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/thedotmack/claude-mem",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajsai47/obsidian-claude-mem.git"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "esbuild": "^0.24.2",
+    "obsidian": "latest",
+    "typescript": "^5.7.2"
+  }
+}
