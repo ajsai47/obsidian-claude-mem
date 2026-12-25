@@ -43,6 +43,7 @@ export function buildLoopbackHeaders(
 ): Record<string, string> {
   const headers: Record<string, string> = {
     Accept: "application/json",
+    "User-Agent": "claude-mem-obsidian/1.0.1",
   };
   if (includeJsonContentType) {
     headers["Content-Type"] = "application/json";
