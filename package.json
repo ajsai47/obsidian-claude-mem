@@ -1,7 +1,7 @@
 {
   "name": "obsidian-claude-mem",
-  "version": "1.0.0",
-  "description": "Persistent cross-session AI agent memory scoped to your Obsidian vault via Claude-Mem",
+  "version": "1.0.1",
+  "description": "Persistent cross-session AI agent memory scoped to your vault via Claude-Mem",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",

@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -19,7 +21,7 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Build plugin bundle
         run: npm run build
@@ -33,10 +35,25 @@ jobs:
             exit 1
           fi
 
+      - name: Generate artifact build provenance attestations
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
+          name: "Claude-Mem ${{ github.ref_name }}"
+          body: |
+            ## Claude-Mem ${{ github.ref_name }}
+
+            - Connects to your local Claude-Mem worker (`http://127.0.0.1:37777`) for 3-step progressive memory recall (`search` -> `timeline` -> `get_observations`) and opt-in durable saving (`POST /api/memory/save`).
+            - Vault-scoped project isolation, offline resilience, and verified GitHub artifact build provenance attestations for `main.js`, `manifest.json`, and `styles.css`.
+            - Compliant manifest description, verbatim Apache-2.0 license, and deterministic `package-lock.json` build verification.
           files: |
             manifest.json
             main.js
